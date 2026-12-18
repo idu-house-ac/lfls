@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Like Father, Like Sons | A Feature Film from Idu House</title>
-<meta name="description" content="Three estranged brothers. One last road trip. Watch the trailer for Like Father, the finished companion short, and help Idu House bring the feature Like Father, Like Sons to the screen.">
+<meta name="description" content="Three estranged brothers. One last road trip. See stills from Like Father, the finished companion short, and help Idu House bring the feature Like Father, Like Sons to the screen.">
 <link rel="canonical" href="https://lfls.iduhouse.com/">
 <meta name="theme-color" content="#1C1C1C">
 
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Idu House">
 <meta property="og:url" content="https://lfls.iduhouse.com/">
 <meta property="og:title" content="Like Father, Like Sons | A Feature Film from Idu House">
-<meta property="og:description" content="Some fathers leave their sons money. This one left them each other. Watch the trailer for the companion short and help bring the feature to the screen.">
+<meta property="og:description" content="Some fathers leave their sons money. This one left them each other. Help bring the feature to the screen.">
 <meta property="og:image" content="https://lfls.iduhouse.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A still from the short Like Father under the title Like Father, Like Sons">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Like Father, Like Sons | A Feature Film from Idu House">
-<meta name="twitter:description" content="Some fathers leave their sons money. This one left them each other. Watch the trailer for the companion short and help bring the feature to the screen.">
+<meta name="twitter:description" content="Some fathers leave their sons money. This one left them each other. Help bring the feature to the screen.">
 <meta name="twitter:image" content="https://lfls.iduhouse.com/og-image.jpg">
 
 <link rel="icon" type="image/png" href="favicon.png">
@@ -35,13 +35,13 @@
 <script>document.documentElement.classList.add('js');</script>
 <script src="assets/js/site.js" defer></script>
 
-<!-- TODO(analytics): paste the snippet from Plausible or GA4 here.
-     site.js already sends three events to whichever one is installed:
-     trailer_play, donate_click, investor_request. See README. -->
+<!-- Analytics: none at launch. To add Plausible or GA4 later, paste its
+     snippet here; site.js already sends donate_click and investor_request
+     (and trailer_play once the trailer is on). See README. -->
 
-<!-- TODO(givebutter-library): paste Givebutter's widget library code here
-     (Givebutter dashboard: Settings > Developers > Widgets). The Goal Bar in
-     the Leg One section needs it. See README. -->
+<!-- Givebutter widget library (Settings > Developers > Widgets). Needed by the
+     Goal Bar in the Leg One section. -->
+<script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=tehrEutaQbWWjvj4&p=other"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -91,7 +91,9 @@
     </h1>
     <p class="core-line">Some fathers leave their sons money. This one left them each other.</p>
     <div class="cta-row">
-      <a class="btn btn-gold" href="#the-short" data-play-trailer><span class="btn-play" aria-hidden="true"></span>Watch the trailer</a>
+      <!-- When the trailer is on YouTube, change this label back to "Watch the trailer"
+           and add <span class="btn-play" aria-hidden="true"></span> before it. -->
+      <a class="btn btn-gold" href="#the-short" data-play-trailer>See the short</a>
       <a class="btn btn-donate" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-donate="hero">Donate</a>
     </div>
     <p class="hero-note">Every gift is tax deductible through our 501(c)(3) fiscal sponsor, BAVC Media.</p>
@@ -109,9 +111,10 @@
     </div>
 
     <figure class="trailer-figure reveal">
-      <!-- TODO(youtube): put the trailer's YouTube video ID in data-youtube-id
-           (the part after watch?v= in the YouTube link). Until it is set, the
-           poster shows with no play button. -->
+      <!-- Trailer on hold until the festival run (decided Dec 18, 2026). This
+           frame shows a still for now. When the trailer goes on YouTube, put
+           its video ID (the part after watch?v=) in data-youtube-id: a play
+           button appears and the player loads on click. -->
       <div class="trailer" data-trailer data-youtube-id="">
         <picture>
           <source type="image/webp" srcset="assets/img/stills/tracy-cell-1000.webp 1000w, assets/img/stills/tracy-cell-2000.webp 2000w" sizes="(min-width: 1220px) 1120px, 100vw">
@@ -126,12 +129,13 @@
         </button>
       </div>
       <figcaption class="trailer-caption">May 1992. The night his first son is born, Tracy is nowhere he should be.</figcaption>
+      <p class="credit">From <cite>Like Father</cite></p>
     </figure>
 
     <div class="short-body">
       <div class="short-copy reveal">
         <p class="lede"><cite>Like Father</cite> is finished. It is not a scene from the feature. It is the story that leads into it.</p>
-        <p>Watch the trailer and you will feel the tone, the look, and the heart of <cite>Like Father, Like Sons</cite> before a single frame of the feature is shot.</p>
+        <p>These frames from the short show the tone, the look, and the heart of <cite>Like Father, Like Sons</cite>, before a single frame of the feature is shot.</p>
         <p class="follow">Follow <a href="https://www.instagram.com/lfls_film/" target="_blank" rel="noopener">@lfls_film</a> on Instagram for premiere news.</p>
       </div>
       <div class="status reveal">
@@ -149,14 +153,25 @@
       </div>
     </div>
 
-    <!-- TODO(bts): when the behind-the-scenes photos are cleared, swap this
-         strip for 4 to 6 of them (see README). Until then it shows stills from
-         the short itself. -->
+    <!-- Stills from the short. When behind-the-scenes photos are cleared, a
+         second strip of them can go under this one (see README). -->
     <ul class="strip reveal" aria-label="Stills from Like Father">
       <li>
         <picture>
           <source type="image/webp" srcset="assets/img/stills/payphone-brick-1000.webp">
           <img src="assets/img/stills/payphone-brick-1000.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="Tracy waits for a payphone against a brick wall while another man makes a call.">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="assets/img/stills/officer-1000.webp">
+          <img src="assets/img/stills/officer-1000.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="Officer Baines talks to Tracy through the bars.">
+        </picture>
+      </li>
+      <li>
+        <picture>
+          <source type="image/webp" srcset="assets/img/stills/look-up-1000.webp">
+          <img src="assets/img/stills/look-up-1000.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="Tracy looks up from a bench while a man stands behind him.">
         </picture>
       </li>
       <li>
@@ -173,8 +188,8 @@
       </li>
       <li>
         <picture>
-          <source type="image/webp" srcset="assets/img/stills/officer-1000.webp">
-          <img src="assets/img/stills/officer-1000.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="Officer Baines talks to Tracy through the bars.">
+          <source type="image/webp" srcset="assets/img/stills/cell-talk-1000.webp">
+          <img src="assets/img/stills/cell-talk-1000.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="Officer Baines leans toward Tracy, who looks down, on the other side of the bars.">
         </picture>
       </li>
     </ul>
@@ -333,9 +348,8 @@
              <givebutter-widget id="..."></givebutter-widget>. It needs the
              library code in <head> too. Never put a fixed or estimated bar here. -->
       </div>
-      <!-- TODO(copy): the Leg One paragraph goes here, as approved for the campaign:
-      <p class="leg-one"></p>
-      -->
+      <!-- DRAFT for approval (Dec 18, 2026): Leg One = pre-production. -->
+      <p class="leg-one">Leg One is pre-production. The initial raise covers casting, locations, and scheduling: everything it takes to get <cite>Like Father, Like Sons</cite> ready to shoot in Columbus.</p>
     </div>
 
     <ul class="tiers">
@@ -362,26 +376,14 @@
       <h2 id="invest-title">For investors and partners.</h2>
       <p class="lede">Request the deck, the budget, and a private screening link for the full short.</p>
     </div>
-    <!-- TODO(invest-form): replace action="mailto:..." with your form service's
-         endpoint (Formspree, Tally, Basin or similar) and delete the enctype
-         attribute. Until then the form opens an email to info@iduhouse.com. -->
-    <form class="invest-form reveal" data-invest-form action="mailto:info@iduhouse.com" method="post" enctype="text/plain">
-      <div class="field">
-        <label for="f-name">Name</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required>
-      </div>
-      <div class="field">
-        <label for="f-email">Email</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="f-org">Organization <span class="optional">(optional)</span></label>
-        <input id="f-org" name="organization" type="text" autocomplete="organization">
-      </div>
-      <button class="btn btn-dark" type="submit">Request access</button>
-      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+    <!-- TODO(google-form): replace this href with the Google Form's share link
+         (Send > link icon) and add target="_blank" rel="noopener". Until then
+         the button opens an email to info@iduhouse.com. -->
+    <div class="invest-card reveal">
+      <p class="invest-card-lead">A short form asks for your name, email, and organization.</p>
+      <a class="btn btn-dark" href="mailto:info@iduhouse.com?subject=Investor%20access%20request%3A%20Like%20Father%2C%20Like%20Sons" data-invest-link>Request access</a>
       <p class="form-note">Prefer email? Write to <a href="mailto:info@iduhouse.com">info@iduhouse.com</a>.</p>
-    </form>
+    </div>
   </div>
 </section>
 

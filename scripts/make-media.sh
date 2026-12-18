@@ -47,7 +47,8 @@ for pair in \
   payphone-brick:3.00 \
   bar:4.30 \
   look-up:5.60 \
-  officer:15.20
+  officer:15.20 \
+  cell-talk:19.20
 do
   name=${pair%%:*}; t=${pair##*:}
   for w in 2000 1000; do

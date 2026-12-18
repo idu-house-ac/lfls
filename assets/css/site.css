@@ -263,7 +263,7 @@ p + p { margin-top: 1em; }
 .status dt span { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-on-dark); margin-top: 4px; }
 .status dd { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); white-space: nowrap; padding-top: 4px; }
 
-.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: clamp(40px, 5vw, 64px); }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: clamp(40px, 5vw, 64px); }
 .strip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2px; }
 @media (max-width: 720px) { .strip { grid-template-columns: repeat(2, 1fr); } }
 
@@ -349,23 +349,12 @@ p + p { margin-top: 1em; }
 .tax { max-width: 600px; margin: 24px auto 0; font-size: 14px; color: var(--muted-on-dark); }
 
 /* ---------- invest ---------- */
-.invest-form {
+.invest-card {
   background: #FFFDF7; border: 1px solid var(--line-cream); border-radius: 3px;
   padding: clamp(24px, 3vw, 36px);
-  display: grid; gap: 18px;
+  display: grid; gap: 20px; justify-items: start;
 }
-.field { display: grid; gap: 6px; }
-.field label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.optional { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted-on-cream); }
-.field input {
-  width: 100%; min-height: 48px; padding: 12px 14px;
-  font: inherit; font-size: 17px; color: var(--charcoal);
-  background: #fff; border: 1px solid #857865; border-radius: 2px;
-}
-.field input:focus-visible { outline: 2px solid var(--rust); outline-offset: 1px; border-color: var(--rust); }
-.invest-form .btn { justify-self: start; }
-.form-status { font-size: 15px; color: var(--rust); }
-.form-status:empty { display: none; }
+.invest-card-lead { font-size: 17px; }
 .form-note { font-size: 14px; color: var(--muted-on-cream); }
 .form-note a { color: var(--rust); }
 

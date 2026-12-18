@@ -101,34 +101,11 @@
     if (link) track('donate_click', { location: link.getAttribute('data-donate') });
   });
 
-  /* Invest form. With a real form service in action="", the browser submits
-     normally. With the mailto fallback, compose a readable email instead. */
-  var form = doc.querySelector('[data-invest-form]');
-  if (form) {
-    var status = form.querySelector('[data-form-status]');
-    form.addEventListener('submit', function (event) {
-      track('investor_request');
-      var action = form.getAttribute('action') || '';
-      if (action.indexOf('mailto:') !== 0) return;
-
-      event.preventDefault();
-      var data = new FormData(form);
-      var org = (data.get('organization') || '').toString().trim();
-      var body = [
-        'Name: ' + data.get('name'),
-        'Email: ' + data.get('email'),
-        'Organization: ' + (org || '(none given)'),
-        '',
-        'Please send the deck, the budget, and a private screening link for Like Father.'
-      ].join('\n');
-      var to = action.slice('mailto:'.length).split('?')[0];
-      window.location.href = 'mailto:' + to +
-        '?subject=' + encodeURIComponent('Investor access request: Like Father, Like Sons') +
-        '&body=' + encodeURIComponent(body);
-      if (status) {
-        status.textContent = 'Your email app should open with the request filled in. If it does not, write to ' + to + '.';
-      }
-    });
+  /* Invest: "Request access" opens the Google Form (or email, until the
+     form link is in). Counts the click; the form itself is on Google. */
+  var investLink = doc.querySelector('[data-invest-link]');
+  if (investLink) {
+    investLink.addEventListener('click', function () { track('investor_request'); });
   }
 
   /* Mobile sticky donate bar: hide it while the Leg One section is on screen. */
