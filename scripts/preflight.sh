@@ -1,0 +1,59 @@
+#!/bin/sh
+# Launch check for lfls.iduhouse.com. Run it before pointing the domain here:
+#
+#   scripts/preflight.sh
+#
+# Exit code 0: nothing in the code blocks launch (the manual sign-offs at the
+# end still apply). Exit code 1: something below is marked BLOCKER.
+set -u
+cd "$(dirname "$0")/.." || exit 2
+
+# index.html with HTML comments removed, so the commented-out examples and
+# TODO notes do not count as real markup.
+LIVE=$(perl -0pe 's/<!--.*?-->//gs' index.html)
+has() { printf '%s' "$LIVE" | grep -qiE "$1"; }
+
+blockers=0
+block() { echo "  BLOCKER  $1"; blockers=$((blockers + 1)); }
+note()  { echo "  check    $1"; }
+ok()    { echo "  ok       $1"; }
+
+echo "In the page"
+if has 'data-youtube-id=""'; then block "Trailer has no YouTube video ID (data-youtube-id in index.html)"; else ok "Trailer YouTube ID is set"; fi
+if has '<givebutter-widget'; then ok "Givebutter Goal Bar widget is in place"; else block "Givebutter Goal Bar widget is not in the Leg One section"; fi
+if has '<script[^>]*givebutter'; then ok "Givebutter library code is in <head>"; else block "Givebutter library code is not in <head> (the Goal Bar needs it)"; fi
+if has 'class="leg-one"'; then ok "Leg One paragraph is in"; else block "Leg One paragraph is missing"; fi
+if has 'plausible|gtag'; then ok "Analytics snippet is in <head>"; else block "No analytics snippet (Plausible or GA4)"; fi
+if has 'action="mailto:'; then block "Invest form still uses the mailto fallback, not a form service"; else ok "Invest form posts to a form service"; fi
+if ls assets/img/bts/* >/dev/null 2>&1; then ok "BTS photos folder has files"; else note "No BTS photos yet: The Short shows trailer stills; Why and Made in Columbus have no photo"; fi
+
+echo
+echo "Files the page points to"
+missing=0
+for f in $(printf '%s' "$LIVE" \
+  | grep -oE '(src|srcset|href|poster)="[^"]+"' \
+  | sed -E 's/^[a-z]+="//; s/"$//' | tr ',' '\n' | awk '{print $1}' \
+  | grep -vE '^(https?:|mailto:|#|data:|$)' | sort -u); do
+  if [ ! -e "$f" ]; then block "Missing file: $f"; missing=1; fi
+done
+[ "$missing" -eq 0 ] && ok "Every local file the page uses exists"
+
+echo
+echo "Domain"
+if [ -f CNAME ]; then ok "CNAME file: $(cat CNAME)"; else note "No CNAME file yet. Expected until cutover (see README, Going live)"; fi
+
+cat <<'EOF'
+
+Manual sign-offs (not checkable from code)
+  [ ] Givebutter campaign reopened and rebuilt (story, trailer, tiers,
+      initial-raise wording, BAVC Media tax language, "inspired by a true story")
+  [ ] Counsel approved the Invest section wording
+  [ ] Everyone in the BTS photos agreed to appear on a fundraising page
+  [ ] Festival plans allow a public trailer
+  [ ] "Midnight Conquerer" spelling matches the script
+  [ ] Test donation and test investor request, on a phone and a laptop
+EOF
+
+echo
+if [ "$blockers" -gt 0 ]; then echo "$blockers blocker(s) left."; exit 1; fi
+echo "No blockers in the code."
