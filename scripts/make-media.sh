@@ -60,8 +60,9 @@ do
   done
 done
 
-# hospital-1000/2000 comes from the full short, not the trailer:
-# LikeFather_FullPass_V4.mp4 at 750.0 s (12:30), exported the same way:
+# Two stills come from the full short, not the trailer, exported the same way
+# from LikeFather_FullPass_V4.mp4: cell-look at 98.43 s (1:38, The Short's
+# main image) and hospital at 750.0 s (12:30, the last still in the strip):
 #   ffmpeg -ss 750.0 -i LikeFather_FullPass_V4.mp4 -frames:v 1 -vf "scale=W:-2:flags=lanczos" ...
 # Re-export it by hand if the cut changes; this script does not touch it.
 

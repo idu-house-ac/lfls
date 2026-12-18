@@ -11,7 +11,7 @@ index.html              the page (sections are marked with comments)
 assets/css/site.css     all styles; colors and fonts are variables at the top
 assets/js/site.js       hero loop, click-to-load trailer (dormant), header, sticky bar, event hooks
 assets/video/           hero-loop.webm + hero-loop.mp4 (8.2 s, silent, 1280 px)
-assets/img/stills/      frame grabs from the trailer (one from the full short), 1000 and 2000 px, WebP + JPEG
+assets/img/stills/      frame grabs from the trailer (two from the full short), 1000 and 2000 px, WebP + JPEG
 assets/img/concept/     concept images kept for the feature (each labeled on the page)
 assets/img/logo/        Idu House logo and house mark (from iduhouse.com)
 og-image.jpg            1200x630 share image: a trailer still plus the title
@@ -81,9 +81,9 @@ scripts/make-media.sh "/path/to/Like Father Trailer V3.mp4"
 
 It needs ffmpeg with libx264, libvpx-vp9 and libwebp (`brew install ffmpeg` on a Mac). The in and out points in the script are for *Like Father Trailer V2.mp4*, so check them against a new cut. The loop uses four calm shots (hallway payphone, the look-up, Tracy in the cell, Officer Baines) and leaves out the bar face-off, the scuffle and the bar fight.
 
-One still comes from the full short instead of the trailer: `hospital` (the new mother alone with the baby, *LikeFather_FullPass_V4.mp4* at 12:30). The script does not rebuild it; the command is in a comment at the end of the script.
+Two stills come from the full short instead of the trailer, both from *LikeFather_FullPass_V4.mp4*: `cell-look` (Tracy looking out through the bars, at 1:38; the main image in The Short) and `hospital` (the new mother alone with the baby, at 12:30; the last still in the strip). The script does not rebuild them; the command is in a comment at the end of the script.
 
-Stills made for social, not used on the page: `tracy-cell` (Tracy smiling through the bars; taken off The Short because it did not suit the caption), `cell-talk` (a second Officer Baines frame, swapped out so the strip shows six different scenes), `tracy-cell-2`, `payphone-worry` (2000 px JPEGs are the ones to share).
+Stills made for social, not used on the page: `tracy-cell` (Tracy smiling through the bars; taken off The Short because it did not suit the caption), `cell-talk` (a second Officer Baines frame, swapped out so the strip shows six different scenes), `cell-turned` (Tracy turned away in the cell; the main image until Dec 18), `tracy-cell-2`, `payphone-worry` (2000 px JPEGs are the ones to share).
 
 ## Design notes
 
