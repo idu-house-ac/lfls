@@ -48,7 +48,8 @@ Manual sign-offs (not checkable from code)
   [ ] Givebutter page says "inspired by a true story", not "true-story dramedy"
   [ ] Leg One paragraph approved (drafted Dec 18 as pre-production)
   [ ] Google Form emails info@iduhouse.com on each response
-  [ ] Counsel approved the Invest section wording
+  [ ] Counsel approved the Invest section wording and the Google Form ("profit share")
+  [ ] Giving levels still match Givebutter; $25 "Everything above" and $250 "early streaming access" reviewed
   [ ] Everyone in the BTS photos agreed to appear on a fundraising page
   [ ] "Midnight Conquerer" spelling matches the script
   [ ] Test donation and test investor request, on a phone and a laptop

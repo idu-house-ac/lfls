@@ -334,18 +334,17 @@ p + p { margin-top: 1em; }
 .goal-widget { display: flex; justify-content: center; margin-top: 20px; }
 .goal-widget:empty { display: none; }
 .leg-one { margin-top: 24px; color: var(--muted-on-dark); }
-.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 48px; text-align: left; }
-@media (max-width: 960px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
+.tiers-wrap { max-width: 780px; margin: 0 auto 48px; text-align: left; }
+.tiers-label { margin-bottom: 14px; }
+.tiers { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-dark); }
+.tier { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line-dark); }
+.tier .amt { font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--gold); }
+.tier p + p { margin-top: 0; font-size: 16px; color: var(--muted-on-dark); }
 @media (max-width: 540px) {
-  .tiers { grid-template-columns: 1fr; gap: 10px; }
-  .tier { display: grid; grid-template-columns: 112px 1fr; column-gap: 14px; align-items: start; padding: 18px; }
-  .tier .amt { grid-row: span 2; font-size: 28px; }
-  .tier-name { margin: 4px 0 4px; }
+  .tier { grid-template-columns: 76px 1fr; gap: 14px; padding: 14px 0; }
+  .tier .amt { font-size: 26px; }
+  .tier p + p { font-size: 15px; }
 }
-.tier { background: #242321; border: 1px solid var(--line-dark); border-radius: 3px; padding: 26px 22px 28px; }
-.tier .amt { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--gold); }
-.tier-name { margin: 10px 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-.tier p:last-child { margin-top: 0; font-size: 15px; color: var(--muted-on-dark); }
 .tax { max-width: 600px; margin: 24px auto 0; font-size: 14px; color: var(--muted-on-dark); }
 
 /* ---------- invest ---------- */

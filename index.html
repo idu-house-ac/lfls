@@ -60,7 +60,7 @@
       <a href="#the-film">The Film</a>
       <a href="#invest">Invest</a>
     </nav>
-    <a class="btn btn-donate btn-sm header-donate" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-donate="header">Donate</a>
+    <a class="btn btn-donate btn-sm header-donate" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-gb-account="tehrEutaQbWWjvj4" data-gb-campaign="RTU4T9" data-donate="header">Donate</a>
   </div>
 </header>
 
@@ -94,7 +94,7 @@
       <!-- When the trailer is on YouTube, change this label back to "Watch the trailer"
            and add <span class="btn-play" aria-hidden="true"></span> before it. -->
       <a class="btn btn-gold" href="#the-short" data-play-trailer>See the short</a>
-      <a class="btn btn-donate" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-donate="hero">Donate</a>
+      <a class="btn btn-donate" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-gb-account="tehrEutaQbWWjvj4" data-gb-campaign="RTU4T9" data-donate="hero">Donate</a>
     </div>
     <p class="hero-note">Every gift is tax deductible through our 501(c)(3) fiscal sponsor, BAVC Media.</p>
     <p class="hero-credit">Footage: <cite>Like Father</cite>, the companion short</p>
@@ -342,24 +342,35 @@
     <div class="raise reveal">
       <p class="raise-label">Initial raise</p>
       <p class="raise-amount">$75,000</p>
+      <!-- Live Givebutter Goal Bar (widget pA7KGz). Its look is set in Givebutter:
+           campaign > Sharing > Widgets. Never replace it with a fixed bar. -->
       <div class="goal-widget">
-        <!-- TODO(givebutter-widget): paste the Goal Bar embed here
-             (Givebutter: campaign > Sharing > Widgets > Embed). It looks like
-             <givebutter-widget id="..."></givebutter-widget>. It needs the
-             library code in <head> too. Never put a fixed or estimated bar here. -->
+        <givebutter-widget id="pA7KGz" align="center"></givebutter-widget>
       </div>
       <!-- DRAFT for approval (Dec 18, 2026): Leg One = pre-production. -->
       <p class="leg-one">Leg One is pre-production. The initial raise covers casting, locations, and scheduling: everything it takes to get <cite>Like Father, Like Sons</cite> ready to shoot in Columbus.</p>
     </div>
 
-    <ul class="tiers">
-      <li class="tier reveal"><p class="amt">$50</p><p class="tier-name">The Passenger</p><p>Feeds the crew for a day on set.</p></li>
-      <li class="tier reveal"><p class="amt">$250</p><p class="tier-name">The Road Crew</p><p>Helps license a piece of the 90s music that gives the film its soul.</p></li>
-      <li class="tier reveal"><p class="amt">$1,000</p><p class="tier-name">The Family</p><p>Puts a local Columbus crew member to work.</p></li>
-      <li class="tier reveal"><p class="amt">$5,000+</p><p class="tier-name">The Producer&rsquo;s Circle</p><p>Names you among the supporters who made this film possible, with recognition in our credits.</p></li>
-    </ul>
+    <!-- Giving levels: copied from the Givebutter campaign's checkout (Dec 18, 2026).
+         If the tiers change in Givebutter, change them here too.
+         TODO(givebutter): review two rewards on Givebutter, then copy any change here:
+         $25 starts "Everything above" with nothing above it; $250 offers early
+         streaming access to Like Father while the short is held for festivals. -->
+    <div class="tiers-wrap reveal">
+      <p class="eyebrow tiers-label">Giving levels</p>
+      <ol class="tiers">
+        <li class="tier"><p class="amt">$25</p><p>Everything above, plus backer-only behind-the-scenes updates and a set of downloadable digital stills and phone wallpapers from the film&rsquo;s world.</p></li>
+        <li class="tier"><p class="amt">$50</p><p>Everything above, plus our digital lookbook and an invite to a live virtual Q and A with the filmmakers after the campaign.</p></li>
+        <li class="tier"><p class="amt">$100</p><p>Everything above, plus your name in the film&rsquo;s end credits as a Supporter and a limited edition digital poster.</p></li>
+        <li class="tier"><p class="amt">$250</p><p>Everything above, plus a signed physical poster shipped to you and early streaming access to our companion short, <cite>Like Father</cite>.</p></li>
+        <li class="tier"><p class="amt">$500</p><p>Everything above, plus a one on one virtual coffee with the filmmakers and your name listed higher in the credits.</p></li>
+        <li class="tier"><p class="amt">$1,000</p><p>Everything above, plus a signed copy of the script, an invite to our virtual cast and crew wrap event, and an Associate Producer credit consideration.</p></li>
+        <li class="tier"><p class="amt">$2,500</p><p>Everything above, plus a live video call from set during production (or an on set visit, travel not included) and a special thanks credit.</p></li>
+        <li class="tier"><p class="amt">$5,000</p><p>Associate Producer credit, a private invite to a cast and crew screening event, and a producer&rsquo;s package of signed memorabilia from the production.</p></li>
+      </ol>
+    </div>
 
-    <a class="btn btn-donate btn-lg" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-donate="leg-one">Donate on Givebutter</a>
+    <a class="btn btn-donate btn-lg" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-gb-account="tehrEutaQbWWjvj4" data-gb-campaign="RTU4T9" data-donate="leg-one">Donate on Givebutter</a>
     <p class="tax">Like Father, Like Sons is fiscally sponsored by BAVC Media, a 501(c)(3) nonprofit. Your contribution is tax deductible to the fullest extent allowed by law, and it goes directly toward the making of the film.</p>
   </div>
 </section>
@@ -376,12 +387,11 @@
       <h2 id="invest-title">For investors and partners.</h2>
       <p class="lede">Request the deck, the budget, and a private screening link for the full short.</p>
     </div>
-    <!-- TODO(google-form): replace this href with the Google Form's share link
-         (Send > link icon) and add target="_blank" rel="noopener". Until then
-         the button opens an email to info@iduhouse.com. -->
+    <!-- "Request access" opens the Google Form "Like Father, Like Sons Investor
+         Interest Form". If its questions change, update the line above the button. -->
     <div class="invest-card reveal">
-      <p class="invest-card-lead">A short form asks for your name, email, and organization.</p>
-      <a class="btn btn-dark" href="mailto:info@iduhouse.com?subject=Investor%20access%20request%3A%20Like%20Father%2C%20Like%20Sons" data-invest-link>Request access</a>
+      <p class="invest-card-lead">A short form asks for your name, your email, and what you would like to contribute.</p>
+      <a class="btn btn-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSemmwyjCCUWKAhy4K1inmkgeO4aeN3q0XW7oeL03es7xHcajA/viewform" target="_blank" rel="noopener" data-invest-link>Request access</a>
       <p class="form-note">Prefer email? Write to <a href="mailto:info@iduhouse.com">info@iduhouse.com</a>.</p>
     </div>
   </div>
@@ -414,12 +424,12 @@
       <li><a href="https://www.youtube.com/@IduHouse" target="_blank" rel="noopener">YouTube</a></li>
       <li><a href="https://www.linkedin.com/company/idu-house/" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
-    <a class="btn btn-donate btn-sm" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-donate="footer">Donate</a>
+    <a class="btn btn-donate btn-sm" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-gb-account="tehrEutaQbWWjvj4" data-gb-campaign="RTU4T9" data-donate="footer">Donate</a>
   </div>
 </footer>
 
 <div class="sticky-donate" data-sticky-donate>
-  <a class="btn btn-donate" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-donate="sticky">Donate <span class="dot" aria-hidden="true">&middot;</span> Fuel the trip</a>
+  <a class="btn btn-donate" href="https://givebutter.com/like-father-like-sons" target="_blank" rel="noopener" data-gb-account="tehrEutaQbWWjvj4" data-gb-campaign="RTU4T9" data-donate="sticky">Donate <span class="dot" aria-hidden="true">&middot;</span> Fuel the trip</a>
 </div>
 </body>
 </html>

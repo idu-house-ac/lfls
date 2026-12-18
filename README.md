@@ -37,14 +37,21 @@ Run `scripts/preflight.sh` to see what is left. Every open spot is also marked `
 
 | What | Where | What to do |
 | --- | --- | --- |
-| Givebutter Goal Bar | `.goal-widget` in Leg One | The library code is already in `<head>`. Paste the Goal Bar embed (campaign > Sharing > Widgets > Embed) into `.goal-widget`. Givebutter documents it as `<givebutter-widget id="..."></givebutter-widget>`. Until then the section shows "Initial raise: $75,000" with no bar, never a fixed one. |
-| Google Form link | `data-invest-link` button in Invest | Create a Google Form with Name, Email and Organization (optional), turn on email notifications for new responses, and replace the button's `mailto:` href with the form's share link, adding `target="_blank" rel="noopener"`. Until then the button opens an email to info@iduhouse.com. |
-| Leg One paragraph | Leg One, under the raise | A draft is in (pre-production: casting, locations, scheduling). Approve or edit it. If Leg One is pre-production, check the tier lines too: "feeds the crew for a day on set" and "license a piece of the 90s music" read as production costs. |
-| Counsel sign-off | Invest section | Have entertainment or securities counsel approve the wording. Keep terms, returns and offering details off the public page. |
+| Leg One paragraph | Leg One, under the raise | A draft is in (pre-production: casting, locations, scheduling). Approve or edit it. |
+| Giving levels | Leg One, `.tiers` | Copied word for word from Givebutter's checkout on Dec 18, 2026. If a reward changes on Givebutter, change it here too. Two to review on Givebutter first: the $25 level starts "Everything above" with nothing above it, and the $250 level promises "early streaming access" to *Like Father* while the short is held for festivals. |
+| Counsel sign-off | Invest section and the Google Form | Have entertainment or securities counsel approve the page wording and the form. The form offers "Money for profit share", which describes a return on money and is the part most likely to need their review. Keep terms, returns and offering details off the public page. |
+| Givebutter wording | The Givebutter campaign page | It still calls the film a "true-story dramedy" (twice, as of Dec 18). The page says "Inspired by a true story"; match it. |
 | BTS photos | Why, Made in Columbus (and optionally The Short) | Resize to about 2000 px, save WebP and JPEG in `assets/img/bts/`, and paste the markup that is commented out in Why and Made in Columbus. Only use photos whose subjects agreed. |
 | Title font | `--title-font` in `site.css` | The trailer's title card uses a classic serif that is not Instrument Serif. Ask the editor which font it is, load it, and set `--title-font` so the film title matches the trailer. |
 | Poster art | The Story | The page uses the poster concept from iduhouse.com (1030 px wide). The new *LFLS hrz poster* and *LFLS vert poster* in the Drive assets folder could replace it. |
 | Spelling | The Brothers | "Midnight Conquerer" may be a misspelling of "Conqueror". Match the script. |
+
+## How Donate and Invest work
+
+- **Donate.** Every Donate button (header, hero, Leg One, footer, mobile sticky bar) carries `data-gb-account` and `data-gb-campaign`, so Givebutter's library (in `<head>`) opens its checkout on the page. If the library is blocked or fails to load, the same button opens https://givebutter.com/like-father-like-sons in a new tab. Both paths were tested on Dec 18.
+- **Goal Bar.** Leg One shows Givebutter's Goal Bar widget (`<givebutter-widget id="pA7KGz">`), so the amount raised is always Givebutter's live number. The page never shows a fixed bar.
+- **Not used:** the Select Amount widget (`L0yO3K`, about 1,600 px tall in testing, and it repeats the giving levels) and the Button widget (`jDrVWv`, the page's own buttons already open the checkout).
+- **Request access** opens the Google Form *Like Father, Like Sons Investor Interest Form* in a new tab (name, email, what they would like to contribute, and why this project). Turn on email notifications for new responses in the form's settings and confirm they reach info@iduhouse.com.
 
 **Decided Dec 18, 2026, not blockers:** the trailer waits for the festival run, so The Short leads with stills (the silent hero loop stays); there are no analytics at launch.
 
