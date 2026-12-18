@@ -81,7 +81,7 @@ scripts/make-media.sh "/path/to/Like Father Trailer V3.mp4"
 
 It needs ffmpeg with libx264, libvpx-vp9 and libwebp (`brew install ffmpeg` on a Mac). The in and out points in the script are for *Like Father Trailer V2.mp4*, so check them against a new cut. The loop uses four calm shots (hallway payphone, the look-up, Tracy in the cell, Officer Baines) and leaves out the bar face-off, the scuffle and the bar fight.
 
-Stills made for social, not used on the page: `tracy-cell-2`, `payphone-worry` (2000 px JPEGs are the ones to share).
+Stills made for social, not used on the page: `tracy-cell` (Tracy smiling through the bars; taken off The Short because it did not suit the caption), `tracy-cell-2`, `payphone-worry` (2000 px JPEGs are the ones to share).
 
 ## Design notes
 

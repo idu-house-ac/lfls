@@ -30,7 +30,7 @@
 
   --gutter: clamp(20px, 5vw, 48px);
   --max: 1120px;
-  --header-h: 68px;
+  --header-h: 84px;
   --sticky-h: 76px;
 }
 
@@ -147,9 +147,8 @@ p + p { margin-top: 1em; }
   box-shadow: 0 1px 0 var(--line-dark);
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 28px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--gold); }
-.brand img { width: 34px; height: auto; }
-.brand span { font-family: var(--serif); font-size: 22px; letter-spacing: 0.04em; line-height: 1; }
+.brand { flex: none; display: flex; align-items: center; text-decoration: none; }
+.brand img { display: block; width: auto; height: 60px; }
 .nav { display: flex; gap: 26px; margin-left: auto; }
 .nav a {
   font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
@@ -373,9 +372,8 @@ p + p { margin-top: 1em; }
 /* ---------- mobile sticky donate ---------- */
 .sticky-donate { display: none; }
 @media (max-width: 720px) {
-  :root { --header-h: 60px; }
-  .brand span { display: none; }
-  .brand img { width: 30px; }
+  :root { --header-h: 64px; }
+  .brand img { height: 46px; }
   .header-inner { gap: 16px; }
   .nav { gap: 18px; }
   .nav a { font-size: 11px; letter-spacing: .14em; }

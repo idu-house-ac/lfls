@@ -40,6 +40,7 @@ ffmpeg -v error -y -i "$SRC" -filter_complex "$LOOP_FILTER" -map "[v]" -an \
 # poster and the first video frame match when the loop starts.
 for pair in \
   hero-poster:9.47 \
+  cell-turned:0.33 \
   tracy-cell:2.00 \
   tracy-cell-2:0.60 \
   payphone-hall:10.40 \
