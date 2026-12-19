@@ -2,7 +2,7 @@
 
 The page for **lfls.iduhouse.com**, rebuilt from the December 18, 2026 refresh brief. It leads with the finished short *Like Father* (stills and a silent hero loop; the trailer is on hold for the festival run), gives visitors two paths (donate through Givebutter, or request investor materials privately), and uses the studio's look from iduhouse.com: cream, charcoal, Idu gold and Instrument Serif, with terracotta and the short's teal as the film's accents.
 
-It is a static site with no build step: `index.html`, one stylesheet, one script, and media files. It is meant for GitHub Pages.
+It is a static site with no build step: `index.html`, one stylesheet, one script, and media files. It has been live at https://lfls.iduhouse.com/ since December 19, 2026, served by GitHub Pages from the `main` branch of this repo. Anything pushed to `main` goes live within a minute or two.
 
 ## What's in the repo
 
@@ -29,9 +29,9 @@ From the repo folder:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Or turn on GitHub Pages for this repo (see *Going live*, step 1) and review it at https://idu-house-ac.github.io/lfls/ before the domain moves.
+Then open http://localhost:8000. To review a change before it goes live, work on a branch and preview it this way; there is no separate staging site (https://idu-house-ac.github.io/lfls/ now redirects to the live domain).
 
-## Still open before launch
+## Still open
 
 Run `scripts/preflight.sh` to see what is left. Every open spot is also marked `TODO(...)` in `index.html`.
 
@@ -59,20 +59,14 @@ Run `scripts/preflight.sh` to see what is left. Every open spot is also marked `
 
 **Adding analytics later:** paste the Plausible or GA4 snippet into `<head>`. `site.js` already sends `donate_click` (with `location`: header, hero, leg-one, footer or sticky), `investor_request`, and `trailer_play` once the trailer is on. Check the event syntax against the provider's current docs.
 
-## Going live
+## The domain
 
-Approved for launch on Dec 19, 2026. Until the switch, lfls.iduhouse.com is a DNS CNAME to `acaldwell6890.github.io`, so the old page is served from a personal account's Pages site, not from this org. GitHub lets only one Pages site claim a domain, and its docs say to claim the domain on GitHub *before* pointing DNS at it, so nobody else can grab it in between. The switch, in order:
+Moved here on December 19, 2026. Before that, lfls.iduhouse.com pointed to the old page on the acaldwell6890 account's Pages site; that repo released the domain and this one claimed it. How it is set up now:
 
-1. **Release the domain from the old site.** Either:
-   - in the old repo on the acaldwell6890 account: Settings > Pages, remove the custom domain; or
-   - verify iduhouse.com for the idu-house-ac organization (an organization owner does this in Organization settings > Pages, then adds the TXT record GitHub shows at the DNS host). GitHub's docs say a verified domain is released at once from Pages sites owned by other accounts, and verification also covers subdomains like lfls. Worth doing in any case: it stops anyone else from claiming the subdomain later.
-
-   From this moment until step 2 lands, lfls.iduhouse.com shows GitHub's 404 page, so go straight on.
-2. **Claim it for this repo** with a `CNAME` file containing `lfls.iduhouse.com` at the root of `main` (push it, or enter the domain in Settings > Pages > Custom domain, which commits the same file).
-3. **Point DNS here.** At the DNS host for iduhouse.com (its nameservers are `ns1/ns2.hosting.businessidentity.llc`), change the `lfls` CNAME record from `acaldwell6890.github.io` to `idu-house-ac.github.io`. Leave every other record alone; the main site at iduhouse.com is on Squarespace.
-4. **HTTPS.** GitHub's docs say the certificate can take up to an hour, and the **Enforce HTTPS** box in Settings > Pages up to 24 hours. Tick it once it is available. If HTTPS does not come up, the docs suggest removing and re-adding the custom domain. iduhouse.com has no CAA records, so nothing blocks the certificate.
-
-After the switch, check https://lfls.iduhouse.com/ on a phone and a laptop, open the Givebutter checkout, and use a social debugger to refresh the share preview.
+- **GitHub:** this repo's Settings > Pages publishes `main` (root folder) with the custom domain `lfls.iduhouse.com`, stored in the `CNAME` file. Keep that file: deleting it takes the site off the domain. GitHub allows only one Pages site per domain.
+- **DNS:** at the DNS host for iduhouse.com (nameservers `ns1/ns2.hosting.businessidentity.llc`), the `lfls` record is a CNAME to `idu-house-ac.github.io`. The main site at iduhouse.com is on Squarespace and uses other records; leave those alone.
+- **HTTPS:** `http://` redirects to `https://`. Make sure **Enforce HTTPS** stays ticked in Settings > Pages. GitHub's docs say the box can take up to 24 hours to become available after a domain change.
+- **Worth doing:** verify iduhouse.com for the idu-house-ac organization (an organization owner does this in Organization settings > Pages, then adds the TXT record GitHub shows at the DNS host). GitHub's docs say this stops other accounts from claiming the domain or its subdomains for their own Pages sites.
 
 ## Updating media
 
@@ -85,6 +79,8 @@ scripts/make-media.sh "/path/to/Like Father Trailer V3.mp4"
 It needs ffmpeg with libx264, libvpx-vp9 and libwebp (`brew install ffmpeg` on a Mac). The in and out points in the script are for *Like Father Trailer V2.mp4*, so check them against a new cut. The loop uses four calm shots (hallway payphone, the look-up, Tracy in the cell, Officer Baines) and leaves out the bar face-off, the scuffle and the bar fight.
 
 Two stills come from the full short instead of the trailer, both from *LikeFather_FullPass_V4.mp4*: `cell-look` (Tracy looking out through the bars, at 1:38; the main image in The Short) and `hospital` (the new mother alone with the baby, at 12:30; the last still in the strip). The script does not rebuild them; the command is in a comment at the end of the script.
+
+2000 px JPEGs of all thirteen stills were copied to the *LFLS Campaign Assets* folder on Google Drive on December 19, 2026, named `LFLS_Still_<scene>_2000x1126.jpg`.
 
 Stills made for social, not used on the page: `tracy-cell` (Tracy smiling through the bars; taken off The Short because it did not suit the caption), `cell-talk` (a second Officer Baines frame, swapped out so the strip shows six different scenes), `cell-turned` (Tracy turned away in the cell; the main image until Dec 18), `tracy-cell-2`, `payphone-worry` (2000 px JPEGs are the ones to share).
 

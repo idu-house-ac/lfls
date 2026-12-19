@@ -1,10 +1,11 @@
 #!/bin/sh
-# Launch check for lfls.iduhouse.com. Run it before pointing the domain here:
+# Check for lfls.iduhouse.com (live since Dec 19, 2026). Run it before
+# pushing a change to main:
 #
 #   scripts/preflight.sh
 #
-# Exit code 0: nothing in the code blocks launch (the manual sign-offs at the
-# end still apply). Exit code 1: something below is marked BLOCKER.
+# Exit code 0: nothing in the code is broken (the manual sign-offs at the end
+# still apply). Exit code 1: something below is marked BLOCKER.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 
@@ -40,7 +41,7 @@ done
 
 echo
 echo "Domain"
-if [ -f CNAME ]; then ok "CNAME file: $(cat CNAME)"; else note "No CNAME file yet. Expected until cutover (see README, Going live)"; fi
+if [ "$(cat CNAME 2>/dev/null)" = "lfls.iduhouse.com" ]; then ok "CNAME file: lfls.iduhouse.com"; else block "CNAME file missing or changed: the site would drop off lfls.iduhouse.com (see README, The domain)"; fi
 
 cat <<'EOF'
 
