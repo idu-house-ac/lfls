@@ -61,15 +61,18 @@ Run `scripts/preflight.sh` to see what is left. Every open spot is also marked `
 
 ## Going live
 
-lfls.iduhouse.com currently resolves to `acaldwell6890.github.io`, so the old page is served from a personal account's Pages site, not from this org. To move the domain here:
+Approved for launch on Dec 19, 2026. Until the switch, lfls.iduhouse.com is a DNS CNAME to `acaldwell6890.github.io`, so the old page is served from a personal account's Pages site, not from this org. GitHub lets only one Pages site claim a domain, and its docs say to claim the domain on GitHub *before* pointing DNS at it, so nobody else can grab it in between. The switch, in order:
 
-1. In this repo: **Settings > Pages**, deploy from the `main` branch, root folder. Check the preview at https://idu-house-ac.github.io/lfls/.
-2. Run `scripts/preflight.sh` until it reports no blockers, and finish the manual sign-offs it lists.
-3. In the **old** repo (on the acaldwell6890 account): Settings > Pages, remove the custom domain. GitHub only lets one Pages site claim a domain.
-4. At the DNS host for iduhouse.com: change the `lfls` CNAME record from `acaldwell6890.github.io` to `idu-house-ac.github.io`.
-5. Back in this repo: Settings > Pages > Custom domain, enter `lfls.iduhouse.com` (this adds a `CNAME` file). Turn on **Enforce HTTPS** once the certificate is issued.
+1. **Release the domain from the old site.** Either:
+   - in the old repo on the acaldwell6890 account: Settings > Pages, remove the custom domain; or
+   - verify iduhouse.com for the idu-house-ac organization (an organization owner does this in Organization settings > Pages, then adds the TXT record GitHub shows at the DNS host). GitHub's docs say a verified domain is released at once from Pages sites owned by other accounts, and verification also covers subdomains like lfls. Worth doing in any case: it stops anyone else from claiming the subdomain later.
 
-Consider verifying iduhouse.com for the idu-house-ac organization in GitHub, so no other account can claim the subdomain. Check GitHub's Pages docs for the current steps; the settings may have moved.
+   From this moment until step 2 lands, lfls.iduhouse.com shows GitHub's 404 page, so go straight on.
+2. **Claim it for this repo** with a `CNAME` file containing `lfls.iduhouse.com` at the root of `main` (push it, or enter the domain in Settings > Pages > Custom domain, which commits the same file).
+3. **Point DNS here.** At the DNS host for iduhouse.com (its nameservers are `ns1/ns2.hosting.businessidentity.llc`), change the `lfls` CNAME record from `acaldwell6890.github.io` to `idu-house-ac.github.io`. Leave every other record alone; the main site at iduhouse.com is on Squarespace.
+4. **HTTPS.** GitHub's docs say the certificate can take up to an hour, and the **Enforce HTTPS** box in Settings > Pages up to 24 hours. Tick it once it is available. If HTTPS does not come up, the docs suggest removing and re-adding the custom domain. iduhouse.com has no CAA records, so nothing blocks the certificate.
+
+After the switch, check https://lfls.iduhouse.com/ on a phone and a laptop, open the Givebutter checkout, and use a social debugger to refresh the share preview.
 
 ## Updating media
 
